@@ -11,6 +11,8 @@
  * the Amazon listings themselves, and are named as such.
  */
 
+import { MAGNESIUM_CLAIMS_GB } from "../data";
+
 export type BrandClaim = {
   claim: string;
   source: string;
@@ -58,11 +60,7 @@ export const references: ProductReference[] = [
       "Supports normal muscle and nerve function (robust evidence, NIH)",
       "Supports normal energy metabolism (robust evidence, NIH)",
     ],
-    sayGb: [
-      "Magnesium contributes to a reduction of tiredness and fatigue",
-      "Magnesium contributes to normal muscle function",
-      "Magnesium contributes to normal energy-yielding metabolism",
-    ],
+    sayGb: MAGNESIUM_CLAIMS_GB,
     dontSay: [
       "“Clinically proven to improve sleep”: the controlled trial found placebo worked just as well, and no sleep claim is authorised for magnesium in the UK",
       "Any claim that this product is NSF Certified for Sport or independently tested: we found no such mark",

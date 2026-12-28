@@ -4,7 +4,7 @@ import { mock } from "node:test";
 import Link from "next/link";
 import Image from "next/image";
 import { AFFILIATE_DISCLOSURE } from "../../../components.tsx";
-import { goals, products, type Product } from "../../../data.ts";
+import { goals, products, type Product, productsFor } from "../../../data.ts";
 import type { Region } from "../../../region.ts";
 
 // page.tsx imports `siteUrl` from ../../site and
@@ -523,6 +523,32 @@ test("GB magnesium page's 'rest of the program' list uses the UK creatine and L-
   assert.match(text, /Strength/);
   assert.match(text, /Calm/);
   assert.doesNotMatch(text, /Lifting after 40|wind down|wired at 10pm/);
+});
+
+// The ten magnesium claims on the GB register, typed out here so that a changed word in data.ts fails.
+const GB_MAGNESIUM_CLAIMS = [
+  "Magnesium contributes to a reduction of tiredness and fatigue",
+  "Magnesium contributes to electrolyte balance",
+  "Magnesium contributes to normal energy-yielding metabolism",
+  "Magnesium contributes to normal functioning of the nervous system",
+  "Magnesium contributes to normal muscle function",
+  "Magnesium contributes to normal protein synthesis",
+  "Magnesium contributes to normal psychological function",
+  "Magnesium contributes to the maintenance of normal bones",
+  "Magnesium contributes to the maintenance of normal teeth",
+  "Magnesium has a role in the process of cell division",
+];
+
+test("GB magnesium lists exactly the ten authorised claims, and the page shows each one", async () => {
+  const evidence = productsFor("GB").find((p) => p.slug === REAL_SLUG)?.evidence ?? [];
+  assert.deepEqual(evidence.map((e) => e.claim).sort(), GB_MAGNESIUM_CLAIMS);
+  const text = await pageText(REAL_SLUG, "GB");
+  for (const claim of GB_MAGNESIUM_CLAIMS) assert.ok(text.includes(claim), claim);
+});
+
+test("US magnesium page carries none of the ten GB claims", async () => {
+  const text = await pageText(REAL_SLUG, "US");
+  for (const claim of GB_MAGNESIUM_CLAIMS) assert.ok(!text.includes(claim), claim);
 });
 
 test("US L-theanine page does carry claim words (so the GB check can fail)", async () => {

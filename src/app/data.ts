@@ -508,27 +508,26 @@ const MAGNESIUM_EVIDENCE_US: EvidenceItem[] = [
   },
 ];
 
-/** Authorised GB wording only. No sleep claim: none is authorised for magnesium. */
-const MAGNESIUM_EVIDENCE_GB: EvidenceItem[] = [
-  {
-    claim: "Magnesium contributes to a reduction of tiredness and fatigue",
-    grade: "strong",
-    summary: "An authorised health claim for magnesium in Great Britain.",
-    citations: [GB_NHC_REGISTER],
-  },
-  {
-    claim: "Magnesium contributes to normal muscle function",
-    grade: "strong",
-    summary: "An authorised health claim for magnesium in Great Britain.",
-    citations: [GB_NHC_REGISTER],
-  },
-  {
-    claim: "Magnesium contributes to normal energy-yielding metabolism",
-    grade: "strong",
-    summary: "An authorised health claim for magnesium in Great Britain.",
-    citations: [GB_NHC_REGISTER],
-  },
+/** All ten authorised GB magnesium claims, word for word from the register. No sleep claim: none is authorised for magnesium. */
+export const MAGNESIUM_CLAIMS_GB = [
+  "Magnesium contributes to a reduction of tiredness and fatigue",
+  "Magnesium contributes to normal muscle function",
+  "Magnesium contributes to normal energy-yielding metabolism",
+  "Magnesium contributes to normal psychological function",
+  "Magnesium contributes to normal functioning of the nervous system",
+  "Magnesium contributes to the maintenance of normal bones",
+  "Magnesium contributes to the maintenance of normal teeth",
+  "Magnesium contributes to normal protein synthesis",
+  "Magnesium contributes to electrolyte balance",
+  "Magnesium has a role in the process of cell division",
 ];
+
+const MAGNESIUM_EVIDENCE_GB: EvidenceItem[] = MAGNESIUM_CLAIMS_GB.map((claim) => ({
+  claim,
+  grade: "strong",
+  summary: "An authorised health claim for magnesium in Great Britain.",
+  citations: [GB_NHC_REGISTER],
+}));
 
 const THEANINE_EVIDENCE_US: EvidenceItem[] = [
   {
