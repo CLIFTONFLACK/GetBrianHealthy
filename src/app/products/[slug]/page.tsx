@@ -305,11 +305,21 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
               <ul className="space-y-6">
                 {product.evidence.map((ev) => (
                   <li key={ev.claim} className="rounded-2xl border border-border p-6">
+                    {ev.audience && (
+                      <p className="mb-3 inline-block rounded-lg bg-bg-tint px-3 py-1.5 text-base font-semibold text-brand-navy">
+                        {ev.audience}
+                      </p>
+                    )}
                     <div className="flex flex-wrap items-center gap-3">
                       <h3 className="font-heading text-xl font-semibold text-fg">{ev.claim}</h3>
                       <GradeBadge grade={ev.grade} />
                     </div>
                     <p className="mt-3 leading-relaxed text-fg-muted">{ev.summary}</p>
+                    {ev.conditions && (
+                      <ul className="mt-3 list-disc space-y-2 pl-5 text-fg-muted">
+                        {ev.conditions.map((x) => <li key={x}>{x}</li>)}
+                      </ul>
+                    )}
                     {ev.citations.length > 0 ? (
                       <ul className="mt-3 space-y-1 text-base">
                         {ev.citations.map((c) => (

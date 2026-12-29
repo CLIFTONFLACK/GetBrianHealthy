@@ -523,8 +523,10 @@ test("GB creatine lists exactly the two authorised claims, and the over-55 claim
   const text = await pageText("thorne-creatine", "GB");
   const start = text.indexOf(GB_CREATINE_CLAIMS[1]);
   assert.ok(start >= 0, "the over-55 claim is on the page");
+  const audience = text.lastIndexOf("Only for adults over 55 who do regular resistance training", start);
+  assert.ok(audience >= 0 && text.slice(audience, start).length < 80, "the audience sits directly above the claim");
   const card = text.slice(start, start + 700);
-  for (const condition of [/only for adults over 55 who do regular resistance training/, /3 g of creatine a day together with resistance training/, /increase the workload over time/, /at least three times a week for several weeks/, /at least 65% to 75% of your one repetition maximum/]) {
+  for (const condition of [/3 g of creatine a day, together with resistance training/, /increase the workload over time/, /At least three sessions a week, for several weeks/, /at least 65% to 75% of your one repetition maximum/]) {
     assert.match(card, condition);
   }
   // The register limits the claim to foods targeting this group, so the page must name it as an audience.

@@ -344,6 +344,10 @@ for (const product of products) {
     test(`product "${product.slug}" evidence summary for "${ev.claim}" has no disease-claim words`, () => {
       assert.equal(findDiseaseClaimWord(ev.summary), undefined);
     });
+
+    test(`product "${product.slug}" audience and conditions for "${ev.claim}" have no disease-claim words`, () => {
+      assert.equal(findDiseaseClaimWord([ev.audience ?? "", ...(ev.conditions ?? [])].join(" ")), undefined);
+    });
   }
 }
 

@@ -34,7 +34,11 @@ export type EvidenceItem = {
   /** Structure/function wording only. */
   claim: string;
   grade: EvidenceGrade;
+  /** Set when a claim is allowed for one group only. Shown above the claim, so nobody reads the claim without it. */
+  audience?: string;
   summary: string;
+  /** Conditions the reader must be told, shown as a list under the summary. */
+  conditions?: string[];
   citations: Citation[];
 };
 
@@ -596,8 +600,14 @@ const CREATINE_EVIDENCE_GB: EvidenceItem[] = [
   {
     claim: "Daily creatine consumption can enhance the effect of resistance training on muscle strength in adults over the age of 55",
     grade: "strong",
-    summary:
-      "An authorised health claim for creatine in Great Britain. This claim is only for adults over 55 who do regular resistance training. The benefit comes from 3 g of creatine a day together with resistance training that lets you increase the workload over time, at least three times a week for several weeks, at an intensity of at least 65% to 75% of your one repetition maximum (the most weight you can lift once).",
+    audience: "Only for adults over 55 who do regular resistance training",
+    summary: "An authorised health claim for creatine in Great Britain. The benefit comes from creatine and regular resistance training together:",
+    conditions: [
+      "3 g of creatine a day, together with resistance training",
+      "Training that lets you increase the workload over time",
+      "At least three sessions a week, for several weeks",
+      "An intensity of at least 65% to 75% of your one repetition maximum (the most weight you can lift once)",
+    ],
     citations: [GB_NHC_REGISTER],
   },
 ];
