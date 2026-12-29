@@ -511,6 +511,32 @@ test("GB creatine page lists its job as Strength, then Focus, with the neutral h
   assert.doesNotMatch(text, /Promising, but not yet established|Cognitive|Cognition|Lifting after 40/);
 });
 
+// Typed out here so that a changed word in data.ts fails. The register requires the conditions beside the claim.
+const GB_CREATINE_CLAIMS = [
+  "Creatine increases physical performance in successive bursts of short-term, high intensity exercise",
+  "Daily creatine consumption can enhance the effect of resistance training on muscle strength in adults over the age of 55",
+];
+
+test("GB creatine lists exactly the two authorised claims, and the over-55 claim shows its conditions", async () => {
+  const evidence = productsFor("GB").find((p) => p.slug === "thorne-creatine")?.evidence ?? [];
+  assert.deepEqual(evidence.map((e) => e.claim), GB_CREATINE_CLAIMS);
+  const text = await pageText("thorne-creatine", "GB");
+  const start = text.indexOf(GB_CREATINE_CLAIMS[1]);
+  assert.ok(start >= 0, "the over-55 claim is on the page");
+  const card = text.slice(start, start + 700);
+  for (const condition of [/only for adults over 55 who do regular resistance training/, /3 g of creatine a day together with resistance training/, /increase the workload over time/, /at least three times a week for several weeks/, /at least 65% to 75% of your one repetition maximum/]) {
+    assert.match(card, condition);
+  }
+  // The register limits the claim to foods targeting this group, so the page must name it as an audience.
+  const bestFor = productsFor("GB").find((p) => p.slug === "thorne-creatine")?.bestFor ?? [];
+  assert.ok(bestFor.includes("Adults over 55 who do regular resistance training"));
+});
+
+test("US creatine page carries neither GB creatine claim", async () => {
+  const text = await pageText("pure-encapsulations-creatine", "US");
+  for (const claim of GB_CREATINE_CLAIMS) assert.ok(!text.includes(claim), claim);
+});
+
 test("US creatine page lists Strength and Focus with the focus caveat", async () => {
   const text = await pageText("pure-encapsulations-creatine", "US");
   assert.match(text, /Strength/);
