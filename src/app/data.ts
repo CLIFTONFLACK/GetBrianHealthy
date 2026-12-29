@@ -34,7 +34,11 @@ export type EvidenceItem = {
   /** Structure/function wording only. */
   claim: string;
   grade: EvidenceGrade;
+  /** Set when a claim is allowed for one group only. Shown above the claim, so nobody reads the claim without it. */
+  audience?: string;
   summary: string;
+  /** Conditions the reader must be told, shown as a list under the summary. */
+  conditions?: string[];
   citations: Citation[];
 };
 
@@ -294,7 +298,8 @@ const GB_SUPPLEMENT_COPY: Partial<Record<Supplement["id"], Partial<Supplement>>>
     contribution:
       "Contributes to normal muscle function, normal functioning of the nervous system and normal energy-yielding metabolism, and to a reduction of tiredness and fatigue.",
   },
-  // Great Britain authorises one creatine claim, so that sentence is the only thing said, and the focus caveat goes with the focus goal.
+  // Short cards carry only the high-intensity claim. The second GB claim (adults over 55) needs its full conditions beside it, so it
+  // appears only in CREATINE_EVIDENCE_GB. The focus caveat goes with the focus goal.
   creatine: {
     tagline: "For high-intensity exercise",
     value: "For adults who do short, intense bursts of exercise.",
@@ -583,13 +588,26 @@ const CREATINE_EVIDENCE_US: EvidenceItem[] = [
   },
 ];
 
-/** The authorised GB creatine claim, with its conditions. Check the register before relying on it: its creatine entry changed in 2025. */
+/** Both authorised GB creatine claims, word for word, with the conditions the register says the reader must see. Read from the register (19 May 2026 edition) on 2026-12-29. */
 const CREATINE_EVIDENCE_GB: EvidenceItem[] = [
   {
     claim: "Creatine increases physical performance in successive bursts of short-term, high intensity exercise",
     grade: "strong",
     summary:
-      "The authorised GB claim. It applies to adults doing high-intensity exercise who take 3 g of creatine a day.",
+      "An authorised health claim for creatine in Great Britain. It applies to adults doing high-intensity exercise who take 3 g of creatine a day.",
+    citations: [GB_NHC_REGISTER],
+  },
+  {
+    claim: "Daily creatine consumption can enhance the effect of resistance training on muscle strength in adults over the age of 55",
+    grade: "strong",
+    audience: "Only for adults over 55 who do regular resistance training",
+    summary: "An authorised health claim for creatine in Great Britain. The benefit comes from creatine and regular resistance training together:",
+    conditions: [
+      "3 g of creatine a day, together with resistance training",
+      "Training that lets you increase the workload over time",
+      "At least three sessions a week, for several weeks",
+      "An intensity of at least 65% to 75% of your one repetition maximum (the most weight you can lift once)",
+    ],
     citations: [GB_NHC_REGISTER],
   },
 ];
@@ -743,6 +761,7 @@ export const products: Product[] = [
       "5 g of plain creatine monohydrate per scoop, and NSF Certified for Sport, so every batch is checked for banned substances.",
     bestFor: [
       "Adults doing high-intensity or resistance training who want the studied form and dose",
+      "Adults over 55 who do regular resistance training",
       "Athletes who need NSF Certified for Sport testing",
     ],
     notFor: ["Buyers who want the lowest cost per gram"],

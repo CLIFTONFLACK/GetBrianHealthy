@@ -630,7 +630,7 @@ for (const region of REGIONS) {
         ...product.pros,
         ...product.cons,
         ...product.bestFor,
-        ...product.evidence.flatMap((e) => [e.claim, e.summary]),
+        ...product.evidence.flatMap((e) => [e.claim, e.summary, e.audience ?? "", ...(e.conditions ?? [])]),
       ];
       const found = texts.filter((t) => DISEASE_CLAIM_WORDS.some((w) => t.toLowerCase().includes(w)));
       assert.deepEqual(found, []);

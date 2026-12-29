@@ -103,9 +103,10 @@ export const references: ProductReference[] = [
       },
     ],
     ourRead:
-      "The NSF Certified for Sport mark is independently verifiable through NSF's own program, not just the brand's word, so we treat it as a fact rather than a marketing claim. This is the UK pick because the Pure Encapsulations creatine is not on Amazon UK. The UK claim wording is narrower than the US one: only the register's own sentence is allowed.",
+      "The NSF Certified for Sport mark is independently verifiable through NSF's own program, not just the brand's word, so we treat it as a fact rather than a marketing claim. This is the UK pick because the Pure Encapsulations creatine is not on Amazon UK. The UK claim wording is narrower than the US one: only the register's own two sentences are allowed.",
     say: [
       "UK wording: creatine increases physical performance in successive bursts of short-term, high intensity exercise (adults doing high-intensity exercise, 3 g a day)",
+      "UK wording, only in content aimed at adults over 55 who already do regular resistance training: daily creatine consumption can enhance the effect of resistance training on muscle strength in adults over the age of 55. Always add the conditions: over 55, 3 g a day together with resistance training at least three times a week for several weeks, at 65% to 75% of one repetition maximum or more, building up the workload",
       "NSF Certified for Sport, independently verifiable batch testing",
     ],
     dontSay: [
